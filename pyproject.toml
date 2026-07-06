@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photodist"
+version = "0.0.1"
+description = "Bayesian photometric distances for southern MS stars in high-extinction regions (SMSS + Gaia + NIR + WISE)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy",
+  "scipy",
+  "astropy",
+  "astro-brutus",
+  "dustmaps",
+  "healpy",
+  "h5py",
+  "pandas",
+  "pyarrow",
+  "matplotlib",
+  "pyyaml",
+  "astroquery",
+  "pyvo",
+  "gaiadr3-zeropoint",
+  "tqdm",
+  "joblib",
+  "python-dotenv",
+]
+
+[project.optional-dependencies]
+db = ["psycopg2-binary", "sqlalchemy"]
+dev = ["pytest", "ruff", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# E741: "l" is the standard symbol for Galactic longitude in this codebase
+ignore = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

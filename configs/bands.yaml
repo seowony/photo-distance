@@ -1,0 +1,54 @@
+# Band metadata. Depths/limits marked VERIFY are to be confirmed (task 1.x) against
+# release papers and recorded here. Match radii used by photodist.data.crossmatch.
+#
+# system: photometric system of the reported magnitudes
+# depth_10sig / bright_limit: mag (approximate; per-field values may differ)
+# provenance_priority: when several catalogs provide the same physical band,
+#   lower number wins (e.g., Ks from VVV if available, else VHS, else 2MASS)
+
+catalogs:
+  smss_dr4:
+    match_radius_arcsec: 1.0
+    bands:
+      u: {system: AB, depth_10sig: 18.6, bright_limit: 9.0}
+      v: {system: AB, depth_10sig: 18.9, bright_limit: 9.0}
+      g: {system: AB, depth_10sig: null, bright_limit: 9.0}   # VERIFY (Onken+2024)
+      r: {system: AB, depth_10sig: null, bright_limit: 9.0}   # VERIFY
+      i: {system: AB, depth_10sig: null, bright_limit: 9.0}   # VERIFY
+      z: {system: AB, depth_10sig: null, bright_limit: 9.0}   # VERIFY
+
+  gaia_dr3:
+    match_radius_arcsec: null   # backbone catalog
+    bands:
+      G:  {system: VegaGaia, depth_10sig: 20.7, bright_limit: 3.0}
+      BP: {system: VegaGaia, depth_10sig: 20.5, bright_limit: 3.0}
+      RP: {system: VegaGaia, depth_10sig: 20.0, bright_limit: 3.0}
+
+  vvv:
+    match_radius_arcsec: 1.0
+    provenance_priority: {J: 1, H: 1, Ks: 1}
+    bands:
+      J:  {system: Vega, depth_10sig: 19.0, bright_limit: 12.0}  # VERIFY
+      H:  {system: Vega, depth_10sig: 18.0, bright_limit: 11.5}  # VERIFY
+      Ks: {system: Vega, depth_10sig: 17.5, bright_limit: 11.0}  # VERIFY
+
+  vhs:
+    match_radius_arcsec: 1.0
+    provenance_priority: {J: 2, Ks: 2}
+    bands:
+      J:  {system: Vega, depth_10sig: 19.5, bright_limit: 12.0}  # VERIFY
+      Ks: {system: Vega, depth_10sig: 18.5, bright_limit: 11.5}  # VERIFY
+
+  tmass:
+    match_radius_arcsec: 1.5
+    provenance_priority: {J: 3, H: 3, Ks: 3}
+    bands:
+      J:  {system: Vega, depth_10sig: 15.8, bright_limit: 4.0}
+      H:  {system: Vega, depth_10sig: 15.1, bright_limit: 4.0}
+      Ks: {system: Vega, depth_10sig: 14.3, bright_limit: 4.0}
+
+  catwise2020:
+    match_radius_arcsec: 2.0
+    bands:
+      W1: {system: Vega, depth_10sig: 17.4, bright_limit: 8.0}   # VERIFY
+      W2: {system: Vega, depth_10sig: 16.5, bright_limit: 7.0}   # VERIFY

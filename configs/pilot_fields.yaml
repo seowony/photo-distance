@@ -1,0 +1,22 @@
+# Pilot fields: low / mid / high extinction. Coordinates are PLACEHOLDERS —
+# task 0.4 freezes them after querying SFD via dustmaps. Constraints:
+#   * all inside the SMSS DR4 footprint
+#   * high_ext deliberately inside the DECaPS footprint (dec < -30, |b| < 10)
+#     so per-star results can be validated against the DECaPS stellar catalog
+#   * mid_ext at intermediate latitude (the project's science niche)
+fields:
+  - name: low_ext
+    l: 310.0          # deg, Galactic
+    b: -35.0
+    radius: 1.0       # deg
+    ebv_sfd_approx: 0.05
+  - name: mid_ext
+    l: 300.0          # Chamaeleon outskirts candidate — VERIFY with SFD in task 0.4
+    b: -14.0
+    radius: 0.75
+    ebv_sfd_approx: 0.4
+  - name: high_ext
+    l: 295.0          # Carina-arm direction candidate — VERIFY DECaPS coverage
+    b: -0.8
+    radius: 0.5
+    ebv_sfd_approx: 1.5
